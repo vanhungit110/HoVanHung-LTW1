@@ -13,6 +13,17 @@
 
     <!-- Header & Navbar -->
     <header>
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll">
+    <li class="nav-item">
+        <a class="nav-link" href="index.php">Home</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="index2.php">Danh sách sinh viên</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="about.php">Giới thiệu (About)</a>
+    </li>
+    ...
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
                 <a class="navbar-brand fw-bold" href="index.php">

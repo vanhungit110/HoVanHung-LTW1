@@ -27,3 +27,11 @@
   - `return`: Trả về giá trị từ hàm để gán biến hoặc tính toán tiếp, đồng thời kết thúc hàm.
   - `echo`: Xuất trực tiếp chuỗi/HTML ra màn hình trình duyệt, không trả về giá trị để tính toán.
 - **Lợi ích của việc tổ chức hàm dùng chung trong file riêng (`common.php`):** Tách biệt phần xử lý logic và giao diện, dễ quản lý và chỉ cần nhúng (`require_once`) ở bất kỳ trang nào cần dùng. 
+## Câu D - Thực hành Class & Object trong PHP
+
+- **Khi nào dùng Function, khi nào dùng Class và Object:**
+  - *Function:* Dùng cho các tác vụ xử lý độc lập, đơn giản (định dạng tiền, tính tổng, xử lý chuỗi).
+  - *Class & Object:* Dùng khi cần mô hình hóa các thực thể có dữ liệu (thuộc tính) và hành vi (phương thức) gắn liền với nhau (như Sinh viên, Sản phẩm, Đơn hàng).
+- **Ý nghĩa từ khóa `$this`:** Đại diện cho chính đối tượng hiện tại đang gọi phương thức, dùng để truy cập các thuộc tính và phương thức bên trong nội bộ lớp đó.
+- **Ý nghĩa toán tử mũi tên (`->`):** Dùng để truy xuất thuộc tính hoặc gọi phương thức của một đối tượng (VD: `$student->showInfo()`).
+- **Lợi ích của tái sử dụng phương thức (Method Reuse):** Tránh viết lặp lại logic tính toán (như `getRank()` gọi lại `getAverage()`, `showInfo()` gọi lại `getTotalScore()`), giúp dễ bảo trì và cập nhật công thức tại một nơi duy nhất.
