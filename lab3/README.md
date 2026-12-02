@@ -1,17 +1,29 @@
 # Lab 03 - Tổ chức mã nguồn trong PHP
 
-## Phân biệt các lệnh nhúng file: `include`, `require`, `include_once`, `require_once`
+## Phân biệt `include`, `require`, `include_once`, `require_once`
 
-### 1. Bảng so sánh tổng quan
+| Lệnh | File không tồn tại | Nhúng nhiều lần |
+| :--- | :--- | :--- |
+| **`include`** | Báo **Warning**, code bên dưới vẫn chạy tiếp. | Nhúng lặp lại nhiều lần (dễ trùng giao diện/lỗi code). |
+| **`require`** | Báo **Fatal Error**, dừng chương trình ngay lập tức. | Nhúng lặp lại nhiều lần. |
+| **`include_once`** | Báo **Warning**, code bên dưới vẫn chạy tiếp. | Chỉ nhúng tối đa **1 lần**, gọi thêm sẽ bỏ qua. |
+| **`require_once`** | Báo **Fatal Error**, dừng chương trình ngay lập tức. | Chỉ nhúng tối đa **1 lần**, gọi thêm sẽ bỏ qua. |
 
-| Lệnh | Khi file tồn tại | Khi file KHÔNG tồn tại | Khi nhúng cùng 1 file nhiều lần |
-| :--- | :--- | :--- | :--- |
-| **`include`** | Nhúng và thực thi nội dung file. | Phát sinh cảnh báo (**Warning**), chương trình **vẫn tiếp tục chạy** các dòng lệnh phía sau. | Nhúng lại toàn bộ nội dung file tương ứng với số lần gọi (dễ gây trùng lặp giao diện hoặc lỗi trùng tên hàm/biến). |
-| **`require`** | Nhúng và thực thi nội dung file. | Phát sinh lỗi nghiêm trọng (**Fatal Error**), chương trình **dừng ngay lập tức** và không chạy các lệnh phía sau. | Nhúng lại toàn bộ nội dung file tương ứng với số lần gọi. |
-| **`include_once`** | Nhúng và thực thi nội dung file. | Phát sinh cảnh báo (**Warning**), chương trình **vẫn tiếp tục chạy**. | Kiểm tra nếu file đã được nhúng trước đó thì **bỏ qua** (chỉ nhúng tối đa 1 lần). |
-| **`require_once`** | Nhúng và thực thi nội dung file. | Phát sinh lỗi nghiêm trọng (**Fatal Error**), chương trình **dừng ngay lập tức**. | Kiểm tra nếu file đã được nhúng trước đó thì **bỏ qua** (chỉ nhúng tối đa 1 lần). |
+**Nhận xét nhanh:**
+- Dùng **`require` / `require_once`** cho các file quan trọng (giao diện `header/footer`, kết nối DB, file chứa hàm/class) để tránh chạy tiếp khi thiếu file.
+- Ưu tiên **`_once`** khi nhúng file chứa `function` hoặc `class` để không bị lỗi khai báo trùng.
+- Dùng **`include`** cho các thành phần phụ, thiếu cũng không làm sập trang[cite: 5].
+## Câu C - Thực hành Function trong PHP
 
-### 2. Nhận xét và ứng dụng thực tế
-- Dùng **`require`** hoặc **`require_once`** cho các thành phần bắt buộc phải có để trang web hoạt động (ví dụ: file cấu hình database, file chứa hàm dùng chung `common.php`, `header.php`, `footer.php`).
-- Dùng **`_once`** (`require_once`, `include_once`) khi nhúng các file khai báo hàm (`function`) hoặc lớp (`class`) để tránh lỗi *Cannot redeclare function/class* nếu vô tình nhúng nhiều lần.
-- Dùng **`include`** cho các thành phần phụ không bắt buộc (nếu thiếu cũng không làm hỏng toàn bộ trang web).
+- **Mục đích và lợi ích của Function:** Đóng gói một khối lệnh thực hiện chức năng cụ thể để tái sử dụng nhiều lần, giúp code gọn gàng, dễ đọc, dễ bảo trì và hạn chế lặp code.
+- **Các loại Function đã sử dụng:**
+  - *Hàm có sẵn của PHP (Built-in functions):* `number_format()`.
+  - *Hàm tự định nghĩa (User-defined functions):* `formatPrice()`, `getTotalQuantity()`, `getTotalPrice()`, `showProductTable()`.
+- **Phân biệt Parameter và Argument:**
+  - *Parameter (Tham số):* Biến khai báo trong định nghĩa hàm (VD: `$price`, `$currency`).
+  - *Argument (Đối số):* Giá trị thực tế truyền vào khi gọi hàm (VD: `320000`, `"VNĐ"`).
+- **Hàm sử dụng tham số mặc định:** `formatPrice($price, $currency = "đ", $decimals = 0)` và `showProductTable($products, $tableTitle, $currency = "đ", $decimals = 0)`.
+- **Phân biệt `return` và `echo`:**
+  - `return`: Trả về giá trị từ hàm để gán biến hoặc tính toán tiếp, đồng thời kết thúc hàm.
+  - `echo`: Xuất trực tiếp chuỗi/HTML ra màn hình trình duyệt, không trả về giá trị để tính toán.
+- **Lợi ích của việc tổ chức hàm dùng chung trong file riêng (`common.php`):** Tách biệt phần xử lý logic và giao diện, dễ quản lý và chỉ cần nhúng (`require_once`) ở bất kỳ trang nào cần dùng. 
